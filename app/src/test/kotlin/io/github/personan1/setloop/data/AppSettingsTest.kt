@@ -15,7 +15,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.rules.TemporaryFolder
@@ -117,7 +119,8 @@ class AppSettingsTest {
     @Test
     fun `settings persist in a new store over the same file`() = runTest {
         settings.setTheme(AppTheme.Light)
-        scope.cancel()
+        // Wait until the first store has released the file, or DataStore refuses a second one on it.
+        scope.coroutineContext.job.cancelAndJoin()
 
         val reopenScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         val reopened = AppSettings(
