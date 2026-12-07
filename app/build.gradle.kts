@@ -66,6 +66,14 @@ android {
         compose = true
     }
 
+    // The app's localizations only (iOS ships en + ru): library strings in other languages would make Android pick,
+    // say, Ukrainian for [uk, ru] and show the app in English; with these, it falls through to Russian.
+    // `generateLocaleConfig` lists the same two in the system's per-app language page (Android 13+, SPEC D12).
+    androidResources {
+        localeFilters += listOf("en", "ru")
+        generateLocaleConfig = true
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
