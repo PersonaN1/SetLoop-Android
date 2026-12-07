@@ -61,7 +61,7 @@ Signing) are not used here.
 3. Build, verify the signature, run the smoke test (list, preview, editor save, workout, summary, history,
    settings, shortcut, restart), then upload.
 
-Current: `versionName` 1.1, `versionCode` 1.
+Current: `versionName` 1.1.1, `versionCode` 2 (first release: 1.1, `versionCode` 1).
 
 ## Permissions
 
