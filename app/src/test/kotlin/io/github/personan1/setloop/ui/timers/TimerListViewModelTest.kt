@@ -119,8 +119,8 @@ class TimerListViewModelTest {
         viewModel.toggleAll()
         viewModel.deleteSelected()
 
-        val state = viewModel.state.first { it.timers?.isEmpty() == true }
-        assertFalse(state.selection.active)
+        // The empty list can arrive before selection mode ends: wait for both.
+        viewModel.state.first { it.timers?.isEmpty() == true && !it.selection.active }
     }
 
     @Test
