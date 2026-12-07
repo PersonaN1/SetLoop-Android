@@ -78,7 +78,8 @@ class TimerListViewModelTest {
         viewModel.awaitNames("A", "B", "C")
 
         viewModel.move(a, c)
-        assertEquals(listOf("B", "C", "A"), viewModel.state.value.timers?.map { it.name })
+        // The state is recomputed off the test thread: wait for the new order instead of reading it at once.
+        viewModel.awaitNames("B", "C", "A")
         assertEquals(listOf("A", "B", "C"), storedNames())
 
         viewModel.saveOrder()
@@ -118,8 +119,8 @@ class TimerListViewModelTest {
         viewModel.toggleAll()
         viewModel.deleteSelected()
 
-        val state = viewModel.state.first { it.timers?.isEmpty() == true }
-        assertFalse(state.selection.active)
+        // The empty list can arrive before selection mode ends: wait for both.
+        viewModel.state.first { it.timers?.isEmpty() == true && !it.selection.active }
     }
 
     @Test
