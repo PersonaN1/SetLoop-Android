@@ -62,6 +62,8 @@
     <string name="settings_note_all_sounds_off">Без звуков и голоса шаги меняются беззвучно: о них сообщают только вибрация и экран.</string>
     <string name="settings_group_appearance">Оформление</string>
     <string name="settings_theme">Тема</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_name">Русский</string>
     <string name="settings_theme_system">Системная</string>
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_dark">Тёмная</string>

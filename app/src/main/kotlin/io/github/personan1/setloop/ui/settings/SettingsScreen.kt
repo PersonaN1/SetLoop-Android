@@ -148,6 +148,10 @@ private fun AppearanceGroup(settings: AppSettingsValues, store: AppSettings, nav
         )
         RowDivider()
         ValueRow(title = stringResource(R.string.title_step_colors), value = null, onClick = navigator::openStepColors)
+        if (hasLanguageRow) {
+            RowDivider()
+            LanguageRow()
+        }
     }
     if (picking) {
         ChoiceDialog(
